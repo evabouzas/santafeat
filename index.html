@@ -58,12 +58,12 @@ h1,h2{font-weight:400;margin:0}
 .work-head h2{font-size:clamp(28px,4vw,60px)}
 .more{margin:28px 0 0;text-align:right}
 .cases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.cases li:nth-child(1),.cases li:nth-child(4){grid-column:1/-1}
+.cases li.wide{grid-column:1/-1}
 @media (max-width:720px){.cases{grid-template-columns:1fr;gap:18px}}
 .case{display:block;text-decoration:none;position:relative;overflow:hidden;color:var(--white)}
 .case-img{display:block;aspect-ratio:4/3;max-width:100%;background:#1d201b;transition:transform .8s ease}
-.cases li:nth-child(1) .case-img,.cases li:nth-child(4) .case-img{aspect-ratio:16/9}
-@media (max-width:720px){.cases li:nth-child(1) .case-img,.cases li:nth-child(4) .case-img{aspect-ratio:4/3}}
+.cases li.wide .case-img{aspect-ratio:16/9}
+@media (max-width:720px){.cases li.wide .case-img{aspect-ratio:4/3}}
 .c1 .case-img{background:radial-gradient(120% 90% at 20% 100%,#4a5243 0,#1b1e18 55%,#0b0c0a 100%)}
 .c2 .case-img{background:radial-gradient(90% 90% at 80% 20%,#8d987c 0,#3b4235 60%,#161913 100%)}
 .c3 .case-img{background:radial-gradient(100% 100% at 50% 0%,#3a3a3a 0,#111 70%)}
@@ -79,7 +79,7 @@ h1,h2{font-weight:400;margin:0}
 .case-txt{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;display:grid;gap:4px;background:linear-gradient(to top,rgba(0,0,0,.45),rgba(0,0,0,0))}
 .case-txt em{font-style:italic;font-size:17px}
 .case-txt strong{font-weight:400;text-transform:uppercase;font-size:clamp(20px,2.6vw,36px);line-height:1.1;text-wrap:balance}
-.cases li:nth-child(1) .case-txt strong,.cases li:nth-child(4) .case-txt strong{font-size:clamp(24px,3.6vw,52px)}
+.cases li.wide .case-txt strong{font-size:clamp(24px,3.6vw,52px)}
 @media (max-width:720px){.case-txt{padding:14px 14px}}
 
 /* collaboration */
@@ -134,6 +134,16 @@ footer span{font-style:italic;color:var(--ink-2);font-size:15px}
 .c6.go .case-img::after{opacity:1}
 .eva a.pic{display:block}
 @media (prefers-reduced-motion:reduce){.case-img,.split,.bloom{transition:none}}
+.c9 .seq .fr{object-position:50% 55%}
+.c9 .seq .fr:first-child{opacity:1}
+.c9 .seq.run .fr:first-child:not(.on){opacity:0}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;height:min(78vh,720px);scrollbar-width:thin}
+.gal[hidden]{display:none}
+.gal img{height:100%;width:auto;flex:none;scroll-snap-align:center;display:block;background:#111}
+.gal-nav{display:flex;justify-content:space-between;font-style:italic;font-size:16px}
+.gal-nav[hidden]{display:none}
+.gal-nav button{all:unset;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-width:720px){.gal{height:62vh}}
 dialog.player{border:0;padding:0;background:#0b0c0a;color:#e9ecdf;width:min(1200px,96vw);max-width:96vw;max-height:96vh;margin:auto}
 dialog.player::backdrop{background:rgba(5,6,4,.88)}
 .player-in{display:grid;gap:12px;padding:14px}
@@ -169,7 +179,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 
 <section class="pad" id="work">
 <div class="work-head"><h2 class="caps">Work</h2></div>
-<ul class="cases"><li><a class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com ↗">
+<ul class="cases"><li class="wide"><a class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com ↗">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/uptak.jpg"><source src="clips/uptak.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>UPTAK</em><strong>Creative direction</strong></span>
 </a></li><li><a class="case c2" href="full/pikolin.mp4" data-full="full/pikolin.mp4" data-title="Pikolin — Unnoticed Intimacies">
@@ -178,7 +188,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li><a class="case c3" href="full/audi.mp4" data-full="full/audi.mp4" data-title="Audi — The Doll that Chose to Drive" data-ext="https://www.youtube.com/watch?v=Tstc6NmNAus" data-extlabel="Watch film ↗">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/audi.jpg"><source src="clips/audi.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Audi</em><strong>The Doll that Chose to Drive</strong></span>
-</a></li><li><a class="case c8" href="https://youtu.be/LLPRJ1eNOVA" data-yt="LLPRJ1eNOVA" data-title="FC Barcelona — The Field Symbol">
+</a></li><li class="wide"><a class="case c8" href="https://youtu.be/LLPRJ1eNOVA" data-yt="LLPRJ1eNOVA" data-title="FC Barcelona — The Field Symbol">
 <span class="case-img" aria-hidden="true"><img src="img/field.jpg" alt="" loading="lazy"></span>
 <span class="case-txt"><em>FC Barcelona</em><strong>The Field Symbol</strong></span>
 </a></li><li><a class="case c5" href="full/gillette.mp4" data-full="full/gillette.mp4" data-title="Gillette — My Moustache">
@@ -187,6 +197,9 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li><a class="case c4" href="full/bijoux.mp4" data-full="full/bijoux.mp4" data-title="Bijoux Indiscrets — The Orgasm Sound Library">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/bijoux.jpg"><source src="clips/bijoux.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Bijoux Indiscrets</em><strong>The Orgasm Sound Library</strong></span>
+</a></li><li class="wide"><a class="case c9" href="#" data-gal="25n" data-title="Ajuntament de Barcelona — Hola, no estàs sola · 25N, 2024">
+<span class="case-img" aria-hidden="true"><span class="seq" data-step="1500"><img class="fr on" src="img/25n/s1.jpg" alt=""><img class="fr" src="img/25n/s2.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s3.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s4.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s5.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s6.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s7.jpg" alt="" loading="lazy"></span></span>
+<span class="case-txt"><em>Ajuntament de Barcelona · 25N</em><strong>Hola, no estàs sola</strong></span>
 </a></li><li><a class="case c7" href="full/eficacia.mp4" data-full="full/eficacia.mp4" data-title="Pikolin — El beso de buenas noches · Gran Premio a la Eficacia 2025">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/beso.jpg"><source src="clips/beso.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Pikolin</em><strong>El beso de buenas noches</strong></span>
@@ -230,6 +243,8 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <div class="player-bar"><span id="pl-title"></span><span><a id="pl-ext" href="#" hidden>Visit site ↗</a> &nbsp; <button class="close" id="pl-close">Close</button></span></div>
 <video id="pl-video" controls playsinline preload="metadata"></video>
 <div class="pl-frame" id="pl-frame" hidden></div>
+<div class="gal" id="pl-gal" hidden></div>
+<div class="gal-nav" id="pl-galnav" hidden><button id="gal-prev">← Previous</button><button id="gal-next">Next →</button></div>
 </div></dialog>
 <footer><div class="wm">
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="412" height="153" viewBox="0 0 412 153">
@@ -250,7 +265,14 @@ document.querySelectorAll('[data-full]').forEach(a=>a.addEventListener('click',e
   plv.src=a.dataset.full;pl.showModal();plv.play().catch(()=>{});}));
 document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;
   plv.hidden=true;plf.hidden=false;plf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&modestbranding=1" title="'+a.dataset.title+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';pl.showModal();}));
-function plClose(){plv.pause();plv.removeAttribute('src');plv.load();plf.innerHTML='';plf.hidden=true;plv.hidden=false;pl.close();}
+const plg=document.getElementById('pl-gal'),pln=document.getElementById('pl-galnav');
+const GAL={'25n':Array.from({length:14},(_,i)=>'img/25n/g'+String(i+1).padStart(2,'0')+'.jpg')};
+document.querySelectorAll('[data-gal]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;plv.hidden=true;
+  plg.innerHTML=GAL[a.dataset.gal].map(src=>'<img src="'+src+'" alt="" loading="lazy">').join('');plg.hidden=false;pln.hidden=false;pl.showModal();plg.scrollLeft=0;}));
+function galStep(d){const w=plg.querySelector('img');if(!w)return;const imgs=[...plg.querySelectorAll('img')];const x=plg.scrollLeft+plg.clientWidth/2;let k=imgs.findIndex(im=>im.offsetLeft+im.offsetWidth>x);k=Math.max(0,Math.min(imgs.length-1,k+d));plg.scrollTo({left:imgs[k].offsetLeft-(plg.clientWidth-imgs[k].offsetWidth)/2,behavior:'smooth'});}
+document.getElementById('gal-prev').addEventListener('click',()=>galStep(-1));document.getElementById('gal-next').addEventListener('click',()=>galStep(1));
+pl.addEventListener('keydown',e=>{if(plg.hidden)return;if(e.key==='ArrowRight'){e.preventDefault();galStep(1);}if(e.key==='ArrowLeft'){e.preventDefault();galStep(-1);}});
+function plClose(){plv.pause();plv.removeAttribute('src');plv.load();plf.innerHTML='';plf.hidden=true;plg.innerHTML='';plg.hidden=true;pln.hidden=true;plv.hidden=false;pl.close();}
 document.getElementById('pl-close').addEventListener('click',plClose);pl.addEventListener('click',e=>{if(e.target===pl)plClose();});pl.addEventListener('cancel',e=>{e.preventDefault();plClose();});
 const tiles=[...document.querySelectorAll('.case')].filter(a=>a.querySelector('video'));
 const canHover=matchMedia('(hover: hover)').matches;
@@ -265,7 +287,7 @@ tiles.forEach(a=>{if(!canHover||a.querySelector('video').dataset.once) auto.obse
 document.querySelectorAll('.seq').forEach(sq=>{const a=sq.closest('.case');const fr=[...sq.querySelectorAll('.fr')];const step=+sq.dataset.step||700;const split=!!sq.dataset.split;let i=0,tm=null;
 function show(k){fr.forEach((f,j)=>f.classList.toggle('on',j===k));}
 function run(){show(i);i++;if(i<fr.length){tm=setTimeout(run,step);}else if(split){tm=setTimeout(()=>a.classList.add('go'),300);}else{tm=setTimeout(()=>{i=0;run();},step*1.5);}}
-function start(){clearTimeout(tm);i=0;run();} function stop(){clearTimeout(tm);fr.forEach(f=>f.classList.remove('on'));a.classList.remove('go');}
+function start(){clearTimeout(tm);i=0;sq.classList.add('run');run();} function stop(){clearTimeout(tm);sq.classList.remove('run');fr.forEach(f=>f.classList.remove('on'));a.classList.remove('go');}
 a.addEventListener('mouseenter',start);a.addEventListener('mouseleave',stop);a.addEventListener('focus',start);a.addEventListener('blur',stop);
 if(matchMedia('(hover: none)').matches){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.6}).observe(a);}});
 const cb=document.getElementById('copy-mail'),el=document.getElementById('mail');
