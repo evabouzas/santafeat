@@ -11,6 +11,7 @@
 /* Layout: the web mockup from the Lip manual — sage ground inside a thin pale frame, a band header with the stamp centred, uppercase serif statements, and photography at full width with the white stamp over it. */
 :root{
   --bg:#d3dac2; --band:#c3ccad; --ink:#111210; --ink-2:#4a5044; --frame:rgba(255,255,255,.75); --line:rgba(17,18,16,.25); --white:#f3f4ee;
+  --side:max(20px,min(5vw,72px));
   --serif:'Crimson Pro','Hoefler Text','Iowan Old Style',Georgia,serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --bg:#0e0f0d; --band:#171915; --ink:#e9ecdf; --ink-2:#b5bba8; --frame:rgba(233,236,223,.35); --line:rgba(233,236,223,.25); color-scheme:dark } }
@@ -18,9 +19,8 @@
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.4;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px;-webkit-font-smoothing:antialiased}
-.frame{border:1px solid var(--frame);max-width:1360px;margin:0 auto;padding:18px}
-@media (max-width:720px){.frame{padding:10px}}
+  padding:0;-webkit-font-smoothing:antialiased}
+.frame{margin:0 auto}
 a{color:inherit}
 h1,h2{font-weight:400;margin:0}
 .caps{text-transform:uppercase;letter-spacing:.01em;line-height:1.14;text-wrap:balance}
@@ -28,15 +28,14 @@ h1,h2{font-weight:400;margin:0}
 .small{font-size:16px;line-height:1.35}
 
 /* header band */
-.band{background:var(--band);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 28px;min-height:120px}
+.band{background:var(--band);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--side);min-height:120px}
 .band .site{font-style:italic;font-size:22px;color:var(--white)}
 .band img{width:62px;display:block}
 .band ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;justify-content:end;font-style:italic;font-size:18px}
 .band a{text-decoration:none} .band a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:720px){.band{grid-template-columns:1fr auto 1fr;padding:16px 14px;min-height:0} .band .site{font-size:16px} .band img{width:44px} .band ul{gap:12px;font-size:15px}}
 
-.pad{padding:0 28px}
-@media (max-width:720px){.pad{padding:0 14px}}
+.pad{padding:0 var(--side)}
 
 /* statement + hero image */
 .state{padding-block:56px 36px}
@@ -44,6 +43,10 @@ h1,h2{font-weight:400;margin:0}
 .cap{display:flex;justify-content:space-between;gap:16px;align-items:end;margin:40px 0 14px}
 .photo{position:relative;overflow:hidden;background:#222}
 .photo img.bg{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.hero{margin-top:40px}
+@media (max-width:720px){.hero{margin-top:24px}}
+.credit{position:absolute;left:18px;bottom:14px;font-style:italic;font-size:13px;color:var(--white);opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+@media (max-width:720px){.credit{left:12px;bottom:10px;font-size:12px}}
 .photo img.mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(34%,320px);height:auto;opacity:.98}
 
 /* fields */
@@ -72,6 +75,8 @@ h1,h2{font-weight:400;margin:0}
 .c6 .case-img{background:radial-gradient(100% 100% at 50% 100%,#34392f 0,#121410 70%)}
 .case-img img,.case-img video{width:100%;height:100%;object-fit:cover;display:block}
 .c3 .case-img img{object-position:50% 50%}
+.c10 .case-img{background:#fff}
+.c10 .case-txt{background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 60%,rgba(0,0,0,0))}
 .c6 .case-img img{object-position:50% 45%}
 .c1 .case-img img{object-position:50% 50%}
 .case:hover .case-img{transform:scale(1.02)}
@@ -112,7 +117,7 @@ h1,h2{font-weight:400;margin:0}
 .contact dt{font-style:italic;color:var(--ink-2);font-size:16px} .contact dd{margin:2px 0 0}
 .copy{all:unset;cursor:pointer;font-style:italic;font-size:15px;margin-left:10px;border-bottom:1px solid var(--line)}
 .copy:focus-visible,.case:focus-visible,.cta:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 28px 10px;border-top:1px solid var(--line)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px var(--side) 18px;border-top:1px solid var(--line)}
 footer .wm{width:130px;color:var(--ink)} footer .wm svg{width:100%;height:auto;display:block}
 footer span{font-style:italic;color:var(--ink-2);font-size:15px}
 .case-img{position:relative}
@@ -168,8 +173,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <main>
 <div class="pad state">
 <h1 class="caps">Santa is the creative label of Eva Santos. Creative direction and consultancy for seed ideas, companies, public figures and brands.</h1>
-<div class="cap small it"><span>Photograph: Eugenio Recuenco for Pikolin,<br>“Unnoticed Intimacies”, creative direction by Santa</span><span>Run by Eva Santos</span></div>
-<div class="photo"><img class="bg" src="img/hero.jpg" alt=""><img class="mark" src="img/stamp_w.png" alt=""></div>
+<div class="photo hero"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
 <ul class="fields">
 <li><strong>From ideas to projects</strong><span>Helping shape early ideas into projects.</span></li>
 <li><strong>From companies to brands</strong><span>Guiding companies to grow into brands.</span></li>
@@ -194,6 +198,9 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li class="wide"><a class="case c9" href="#" data-gal="25n" data-title="Ajuntament de Barcelona — Hola, no estàs sola · 25N, 2024">
 <span class="case-img" aria-hidden="true"><span class="seq" data-step="1500"><img class="fr on" src="img/25n/s1.jpg" alt=""><img class="fr" src="img/25n/s2.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s3.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s4.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s5.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s6.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s7.jpg" alt="" loading="lazy"></span></span>
 <span class="case-txt"><em>Ajuntament de Barcelona · 25N</em><strong>Hola, no estàs sola</strong></span>
+</a></li><li><a class="case c10" href="full/tableware.mp4" data-full="full/tableware.mp4" data-title="Acción contra el Hambre — Tableware Project">
+<span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/tableware.jpg"><source src="clips/tableware.mp4" type="video/mp4"></video></span>
+<span class="case-txt"><em>Acción contra el Hambre</em><strong>Tableware Project</strong></span>
 </a></li><li><a class="case c5" href="full/gillette.mp4" data-full="full/gillette.mp4" data-title="Gillette — My Moustache">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/gillette.jpg"><source src="clips/gillette.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Gillette</em><strong>My Moustache</strong></span>
@@ -203,7 +210,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li><a class="case c7" href="full/eficacia.mp4" data-full="full/eficacia.mp4" data-title="Pikolin — El beso de buenas noches · Gran Premio a la Eficacia 2025">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/beso.jpg"><source src="clips/beso.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Pikolin</em><strong>El beso de buenas noches</strong></span>
-</a></li><li><a class="case c6" href="full/jager.mp4" data-full="full/jager.mp4" data-title="Jägermeister — Be the Meister">
+</a></li><li class="wide"><a class="case c6" href="full/jager.mp4" data-full="full/jager.mp4" data-title="Jägermeister — Be the Meister">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/jager.jpg"><source src="clips/jager.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Jägermeister</em><strong>Be the Meister</strong></span>
 </a></li></ul>
@@ -215,9 +222,9 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <a class="pic case" href="full/eva.mp4" data-full="full/eva.mp4" data-title="Eva Santos — Trailer"><span class="case-img" aria-hidden="true"><video muted playsinline preload="none" poster="img/eva2.jpg" data-once="1"><source src="clips/eva.mp4" type="video/mp4"></video></span><span class="case-txt"><em>Watch with sound</em></span></a>
 <div class="eva-txt">
 <h2 class="caps">Eva Santos. Creative director for brands and businesses.</h2>
-<div class="bio"><p>Twenty years leading creative work for brands such as Audi, FC Barcelona, Gillette, P&amp;G and Jägermeister. Former Global Chief Creative Officer of Proximity Worldwide, three times among Forbes' 100 most creative people in business, and winner of more than 250 international awards.</p>
+<div class="bio"><p>Over twenty-five years leading creative work for brands such as Audi, FC Barcelona, Gillette, P&amp;G and Jägermeister. Former Global Chief Creative Officer of Proximity Worldwide, three times among Forbes' 100 most creative people in business, and winner of more than 250 international awards. She has given more than 100 talks on international stages, from Cannes Lions to Asia and Latin America, most recently at Forbes House.</p>
 <p>Co-founder of several companies, she knows from the inside what an emerging brand faces. Santa is her creative label, from which she works with ideas, companies and brands at any stage. She also leads the creative direction of UPTAK.</p>
-<p class="links"><a href="https://www.linkedin.com/in/eva-santos-bouzas/">LinkedIn ↗</a></p></div>
+<p class="links"><a href="https://www.linkedin.com/in/eva-santos-bouzas/">LinkedIn ↗</a> &nbsp; <a href="https://evasantos.myportfolio.com/talks-1">Talks ↗</a></p></div>
 </div>
 </section>
 
@@ -234,7 +241,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <h2 class="caps">Let's talk.</h2>
 <dl>
 <div><dt>Email</dt><dd><span id="mail">eva@santafeat.com</span><button class="copy" id="copy-mail">copy</button></dd></div>
-<div><dt>Where</dt><dd>Barcelona</dd></div>
+<div><dt>Where</dt><dd>Barcelona · Spain and Latin America</dd></div>
 </dl>
 </section>
 </main>
