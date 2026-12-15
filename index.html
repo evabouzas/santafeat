@@ -67,7 +67,7 @@ h1,h2{font-weight:400;margin:0}
 .case{display:block;text-decoration:none;position:relative;overflow:hidden;color:var(--white)}
 .case-img{display:block;aspect-ratio:4/3;max-width:100%;background:#1d201b;transition:transform .8s ease}
 .cases li.wide .case-img{aspect-ratio:16/9}
-@media (max-width:720px){.cases li.wide .case-img{aspect-ratio:4/3}}
+@media (max-width:720px){.cases li.wide .case-img{aspect-ratio:4/3}.cases li.wide .c9 .case-img{aspect-ratio:16/9}}
 .c1 .case-img{background:radial-gradient(120% 90% at 20% 100%,#4a5243 0,#1b1e18 55%,#0b0c0a 100%)}
 .c2 .case-img{background:radial-gradient(90% 90% at 80% 20%,#8d987c 0,#3b4235 60%,#161913 100%)}
 .c3 .case-img{background:radial-gradient(100% 100% at 50% 0%,#3a3a3a 0,#111 70%)}
@@ -75,6 +75,8 @@ h1,h2{font-weight:400;margin:0}
 .c5 .case-img{background:radial-gradient(100% 100% at 100% 100%,#5b6353 0,#20241d 65%)}
 .c6 .case-img{background:radial-gradient(100% 100% at 50% 100%,#34392f 0,#121410 70%)}
 .case-img img,.case-img video{width:100%;height:100%;object-fit:cover;display:block}
+.case-img .pst{position:absolute;inset:0;transition:opacity .35s ease;pointer-events:none}
+.case-img.playing .pst{opacity:0}
 .c3 .case-img img{object-position:50% 50%}
 .c10 .case-img{background:#1d201b}
 .c4 .case-txt,.c10 .case-txt{background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 60%,rgba(0,0,0,0))}
@@ -199,11 +201,8 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li><a class="case c8" href="https://youtu.be/LLPRJ1eNOVA" data-yt="LLPRJ1eNOVA" data-title="FC Barcelona — The Field Symbol">
 <span class="case-img" aria-hidden="true"><img src="img/field2.jpg" alt="" loading="lazy"></span>
 <span class="case-txt"><em>FC Barcelona</em><strong>The Field Symbol</strong></span>
-</a></li><li><a class="case c9" href="#" data-gal="25n" data-title="Ajuntament de Barcelona — Hola, no estàs sola · 25N, 2024">
-<span class="case-img" aria-hidden="true"><span class="seq" data-step="1500"><img class="fr on" src="img/25n/t1.jpg" alt=""><img class="fr" src="img/25n/s1.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s2.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s3.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s4.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s5.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s6.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s7.jpg" alt="" loading="lazy"></span></span>
-<span class="case-txt"><em>Ajuntament de Barcelona · 25N</em><strong>Hola, no estàs sola</strong></span>
 </a></li><li><a class="case c10" href="#" data-gal="tableware" data-title="Acción contra el Hambre — Tableware Project">
-<span class="case-img" aria-hidden="true"><span class="seq" data-step="1800"><img class="fr on" src="img/tableware/d4.jpg" alt=""><img class="fr" src="img/tableware/d2.jpg" alt="" loading="lazy"><img class="fr" src="img/tableware/d3.jpg" alt="" loading="lazy"><img class="fr" src="img/tableware/d1.jpg" alt="" loading="lazy"></span></span>
+<span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/tableware/d4.jpg"><source src="clips/tableware.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Acción contra el Hambre</em><strong>Tableware Project</strong></span>
 </a></li><li><a class="case c5" href="full/gillette.mp4" data-full="full/gillette.mp4" data-title="Gillette — My Moustache">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/gillette2.jpg"><source src="clips/gillette.mp4" type="video/mp4"></video></span>
@@ -214,9 +213,12 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li><a class="case c4" href="full/bijoux.mp4" data-full="full/bijoux.mp4" data-title="Bijoux Indiscrets — The Orgasm Sound Library">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/bijoux2.jpg"><source src="clips/bijoux.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Bijoux Indiscrets</em><strong>The Orgasm Sound Library</strong></span>
-</a></li><li class="wide"><a class="case c6" href="full/jager.mp4" data-full="full/jager.mp4" data-title="Jägermeister — Be the Meister">
+</a></li><li><a class="case c6" href="full/jager.mp4" data-full="full/jager.mp4" data-title="Jägermeister — Be the Meister">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/jager.jpg"><source src="clips/jager.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Jägermeister</em><strong>Be the Meister</strong></span>
+</a></li><li class="wide"><a class="case c9" href="#" data-gal="25n" data-title="Ajuntament de Barcelona — Hola, no estàs sola · 25N, 2024">
+<span class="case-img" aria-hidden="true"><span class="seq" data-step="1500"><img class="fr on" src="img/25n/t1.jpg" alt=""><img class="fr" src="img/25n/s1.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s2.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s3.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s4.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s5.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s6.jpg" alt="" loading="lazy"><img class="fr" src="img/25n/s7.jpg" alt="" loading="lazy"></span></span>
+<span class="case-txt"><em>Ajuntament de Barcelona · 25N</em><strong>Hola, no estàs sola</strong></span>
 </a></li></ul>
 <p class="more"><a class="cta" href="https://evasantos.myportfolio.com">See more work</a></p>
 </section>
@@ -276,20 +278,21 @@ document.querySelectorAll('[data-full]').forEach(a=>a.addEventListener('click',e
 document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;
   plv.hidden=true;plf.hidden=false;plf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&modestbranding=1" title="'+a.dataset.title+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';pl.showModal();}));
 const plg=document.getElementById('pl-gal'),pln=document.getElementById('pl-galnav');
-const GALPOSTER={pikolin:'img/pikolin.jpg',tableware:'img/tableware.jpg'};
-const GAL={'25n':Array.from({length:14},(_,i)=>'img/25n/g'+String(i+1).padStart(2,'0')+'.jpg'),'pikolin':[...Array.from({length:10},(_,i)=>'img/pikolin/g'+String(i+1).padStart(2,'0')+'.jpg'),'full/pikolin.mp4'],'tableware':[...Array.from({length:7},(_,i)=>'img/tableware/g'+String(i+1).padStart(2,'0')+'.jpg'),'full/tableware.mp4']};
+const GALPOSTER={pikolin:'img/pikolin.jpg',tableware:'img/tableware/d4.jpg'};
+const GAL={'25n':Array.from({length:14},(_,i)=>'img/25n/g'+String(i+1).padStart(2,'0')+'.jpg'),'pikolin':[...Array.from({length:10},(_,i)=>'img/pikolin/g'+String(i+1).padStart(2,'0')+'.jpg'),'full/pikolin.mp4'],'tableware':['full/tableware.mp4',...Array.from({length:7},(_,i)=>'img/tableware/g'+String(i+1).padStart(2,'0')+'.jpg')]};
 document.querySelectorAll('[data-gal]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;plv.hidden=true;
-  plg.innerHTML=GAL[a.dataset.gal].map(src=>src.endsWith('.mp4')?'<video src="'+src+'" poster="'+(GALPOSTER[a.dataset.gal]||'')+'" controls playsinline preload="metadata"></video>':'<img src="'+src+'" alt="" loading="lazy">').join('');plg.hidden=false;pln.hidden=false;pl.showModal();plg.scrollLeft=0;}));
-function galStep(d){const imgs=[...plg.children];if(!imgs.length)return;const x=plg.scrollLeft+plg.clientWidth/2;let k=imgs.findIndex(im=>im.offsetLeft+im.offsetWidth>x);k=Math.max(0,Math.min(imgs.length-1,k+d));plg.scrollTo({left:imgs[k].offsetLeft-(plg.clientWidth-imgs[k].offsetWidth)/2,behavior:'smooth'});}
+  plg.innerHTML=GAL[a.dataset.gal].map(src=>src.endsWith('.mp4')?'<video src="'+src+'" poster="'+(GALPOSTER[a.dataset.gal]||'')+'" controls playsinline preload="metadata"></video>':'<img src="'+src+'" alt="" loading="lazy">').join('');plg.hidden=false;pln.hidden=false;pl.showModal();plg.scrollLeft=0;const fv=plg.firstElementChild;if(fv&&fv.tagName==='VIDEO'){fv.play().catch(()=>{});}}));
+function galStep(d){const imgs=[...plg.children];if(!imgs.length)return;plg.querySelectorAll('video').forEach(v=>v.pause());const x=plg.scrollLeft+plg.clientWidth/2;let k=imgs.findIndex(im=>im.offsetLeft+im.offsetWidth>x);k=Math.max(0,Math.min(imgs.length-1,k+d));plg.scrollTo({left:imgs[k].offsetLeft-(plg.clientWidth-imgs[k].offsetWidth)/2,behavior:'smooth'});}
 document.getElementById('gal-prev').addEventListener('click',()=>galStep(-1));document.getElementById('gal-next').addEventListener('click',()=>galStep(1));
 pl.addEventListener('keydown',e=>{if(plg.hidden)return;if(e.key==='ArrowRight'){e.preventDefault();galStep(1);}if(e.key==='ArrowLeft'){e.preventDefault();galStep(-1);}});
 function plClose(){plv.pause();plv.removeAttribute('src');plv.load();plf.innerHTML='';plf.hidden=true;plg.innerHTML='';plg.hidden=true;pln.hidden=true;plv.hidden=false;pl.close();}
 document.getElementById('pl-close').addEventListener('click',plClose);pl.addEventListener('click',e=>{if(e.target===pl)plClose();});pl.addEventListener('cancel',e=>{e.preventDefault();plClose();});
 const tiles=[...document.querySelectorAll('.case')].filter(a=>a.querySelector('video'));
 const canHover=matchMedia('(hover: hover)').matches;
-function reset(v){v.pause();if(v.dataset.once){v.currentTime=0;v.load();}}
+function reset(v){v.pause();v.parentNode.classList.remove('playing');if(v.dataset.once){v.currentTime=0;v.load();}}
 tiles.forEach(a=>{const v=a.querySelector('video');
-  if(v.dataset.once){v.addEventListener('ended',()=>{v.load();});}
+  if(v.poster){const im=document.createElement('img');im.className='pst';im.alt='';im.src=v.getAttribute('poster');v.after(im);v.addEventListener('playing',()=>v.parentNode.classList.add('playing'));}
+  if(v.dataset.once){v.addEventListener('ended',()=>{v.parentNode.classList.remove('playing');v.load();});}
   if(canHover){a.addEventListener('mouseenter',()=>{v.muted=true;v.play().catch(()=>{});});a.addEventListener('mouseleave',()=>reset(v));a.addEventListener('focus',()=>v.play().catch(()=>{}));a.addEventListener('blur',()=>reset(v));}});
 const pre=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=e.target.querySelector('video');if(v.preload==='none'){v.preload='auto';v.load();}pre.unobserve(e.target);}}),{rootMargin:'60% 0px'});
 tiles.forEach(a=>pre.observe(a));
