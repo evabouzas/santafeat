@@ -38,14 +38,15 @@ h1,h2{font-weight:400;margin:0}
 .pad{padding:0 var(--side)}
 
 /* statement + hero image */
-.state{padding-block:64px 36px}
+.state{padding-block:0 36px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .state h1{font-size:clamp(26px,3.3vw,48px);max-width:20em}
 .lede{margin:22px 0 0;font-style:italic;font-size:clamp(19px,1.6vw,24px);line-height:1.4;color:var(--ink-2);max-width:34em}
 .cap{display:flex;justify-content:space-between;gap:16px;align-items:end;margin:40px 0 14px}
 .photo{position:relative;overflow:hidden;background:#222}
 .photo img.bg{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
-.hero{margin-top:40px}
-@media (max-width:720px){.hero{margin-top:24px}}
+.hero{margin-top:var(--side)}
+@media (max-width:720px){.hero{margin-top:20px}}
 .credit{position:absolute;left:18px;bottom:14px;font-style:italic;font-size:13px;color:var(--white);opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 @media (max-width:720px){.credit{left:12px;right:12px;bottom:10px;font-size:12px}.hero img.bg{aspect-ratio:1/1;object-position:50% 50%}.hero img.mark{width:30%;top:44%}}
 .photo img.mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(34%,320px);height:auto;opacity:.98}
@@ -176,8 +177,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 
 <main>
 <div class="pad state">
-<h1 class="caps">We build brands, develop ideas and bring projects to life.</h1>
-<p class="lede">From early-stage ventures to established companies.</p>
+<h1 class="vh">Santa — brands, ideas and projects, from early-stage ventures to established companies</h1>
 <div class="photo hero"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
 <ul class="fields">
 <li><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span></li>
