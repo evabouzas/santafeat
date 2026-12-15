@@ -52,7 +52,7 @@ h1,h2{font-weight:400;margin:0}
 /* studio rows */
 .studio{padding-block:64px 24px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px 48px;padding:40px 0;border-top:1px solid var(--line)}
-.row.intro{border-top:0;padding-top:8px}
+.row.first{border-top:0;padding-top:8px}
 .lbl{font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin:6px 0 0}
 .lead{margin:0;font-size:clamp(26px,3vw,44px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 .body{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:36em}
@@ -285,12 +285,12 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 
 <div class="view" data-view="studio" hidden>
 <section class="pad studio" id="studio">
-<div class="row intro"><h1 class="lbl">Studio</h1><p class="lead">Strategy and creative direction for brands, companies, artists and public figures.</p></div>
-<div class="row"><h2 class="lbl">Services</h2>
+<h1 class="vh">Studio</h1>
+<div class="row first"><h2 class="lbl">Services</h2>
 <ul class="svc">
 <li><strong>New ventures</strong><em>For founders with an early-stage idea.</em><p>We turn the idea into a brand: positioning, brand platform, creative direction of the identity and the launch, so the project reaches the market with a clear reason to exist.</p></li>
 <li><strong>Companies</strong><em>For companies with a good product that is not yet a brand, and for the investors who acquire them.</em><p>After an acquisition the plan is usually to cut costs. We work on the other side: building the brand that gives people a reason to choose the product and pay for it. That is where value is created.</p></li>
-<li><strong>Brand relevance</strong><em>For established brands that need to earn their place again.</em><p>We create ideas, experiences and cultural connections that earn attention instead of buying it: work that stops the scroll, gets talked about and builds the brand over time.</p></li>
+<li><strong>Brand relevance</strong><em>For established brands that need a story people want to follow.</em><p>We take on the storytelling role: the ideas, experiences and cultural connections that earn attention instead of buying it. Work that stops the scroll, gets talked about and builds the brand over time.</p></li>
 <li><strong>Artists and public figures</strong><em>For musicians, artists and public figures whose story is part of their work.</em><p>We build their brand platform: what they stand for, the narrative and the world around their work. Then we direct how it comes to life in each project, release or era, from concept and visual identity to campaigns, with the team each one needs.</p></li>
 </ul></div>
 <div class="row"><h2 class="lbl">Approach</h2>
