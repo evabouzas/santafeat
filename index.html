@@ -28,12 +28,12 @@ h1,h2{font-weight:400;margin:0}
 .small{font-size:16px;line-height:1.35}
 
 /* header band */
-.band{background:var(--band);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--side);min-height:104px}
+.band{background:var(--band);display:flex;justify-content:space-between;align-items:center;padding:16px var(--side)}
 .band .site{font-style:italic;font-size:21px;color:var(--white)}
-.band img{width:58px;display:block}
+.band img{width:50px;display:block}
 .band ul{list-style:none;margin:0;padding:0;display:flex;gap:30px;justify-content:end;font-style:italic;font-size:21px}
 .band a{text-decoration:none} .band a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:720px){.band{grid-template-columns:1fr auto 1fr;padding:16px 14px;min-height:0} .band .site{font-size:16px} .band img{width:44px} .band ul{gap:12px;font-size:15px}}
+@media (max-width:720px){.band{padding:12px var(--side)} .band img{width:40px} .band ul{gap:20px;font-size:18px}}
 
 .pad{padding:0 var(--side)}
 
@@ -167,15 +167,14 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <body>
 <div class="frame">
 <header class="band" id="top">
-<span class="site">santafeat.com</span>
 <a href="#top" aria-label="Santa"><img src="img/stamp.png" alt="Santa"></a>
 <nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 </header>
 
 <main>
 <div class="pad state">
-<h1 class="caps">Santa is the creative label of Eva Santos.</h1>
-<p class="lede">We build brands, develop ideas and bring projects to life, from early-stage ventures to established companies.</p>
+<h1 class="caps">Santa is a creative label.</h1>
+<p class="lede">Founded by Eva Santos. We build brands, develop ideas and bring projects to life, from early-stage ventures to established companies.</p>
 <div class="photo hero"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
 <ul class="fields">
 <li><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span></li>
