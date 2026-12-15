@@ -28,25 +28,26 @@ h1,h2{font-weight:400;margin:0}
 .small{font-size:16px;line-height:1.35}
 
 /* header band */
-.band{background:var(--band);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--side);min-height:120px}
-.band .site{font-style:italic;font-size:22px;color:var(--white)}
-.band img{width:62px;display:block}
-.band ul{list-style:none;margin:0;padding:0;display:flex;gap:22px;justify-content:end;font-style:italic;font-size:18px}
+.band{background:var(--band);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--side);min-height:104px}
+.band .site{font-style:italic;font-size:21px;color:var(--white)}
+.band img{width:58px;display:block}
+.band ul{list-style:none;margin:0;padding:0;display:flex;gap:30px;justify-content:end;font-style:italic;font-size:21px}
 .band a{text-decoration:none} .band a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:720px){.band{grid-template-columns:1fr auto 1fr;padding:16px 14px;min-height:0} .band .site{font-size:16px} .band img{width:44px} .band ul{gap:12px;font-size:15px}}
 
 .pad{padding:0 var(--side)}
 
 /* statement + hero image */
-.state{padding-block:56px 36px}
-.state h1{font-size:clamp(28px,4.4vw,66px)}
+.state{padding-block:64px 36px}
+.state h1{font-size:clamp(30px,4.2vw,62px);max-width:16em}
+.lede{margin:22px 0 0;font-style:italic;font-size:clamp(19px,1.6vw,24px);line-height:1.4;color:var(--ink-2);max-width:34em}
 .cap{display:flex;justify-content:space-between;gap:16px;align-items:end;margin:40px 0 14px}
 .photo{position:relative;overflow:hidden;background:#222}
 .photo img.bg{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
 .hero{margin-top:40px}
 @media (max-width:720px){.hero{margin-top:24px}}
 .credit{position:absolute;left:18px;bottom:14px;font-style:italic;font-size:13px;color:var(--white);opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.45)}
-@media (max-width:720px){.credit{left:12px;bottom:10px;font-size:12px}}
+@media (max-width:720px){.credit{left:12px;right:12px;bottom:10px;font-size:12px}.hero img.bg{aspect-ratio:1/1;object-position:50% 50%}.hero img.mark{width:30%;top:44%}}
 .photo img.mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(34%,320px);height:auto;opacity:.98}
 
 /* fields */
@@ -140,11 +141,12 @@ footer span{font-style:italic;color:var(--ink-2);font-size:15px}
 .eva a.pic{display:block}
 @media (prefers-reduced-motion:reduce){.case-img,.split,.bloom{transition:none}}
 .c9 .seq .fr{object-position:50% 55%}
-.c9 .seq .fr:first-child{opacity:1}
-.c9 .seq.run .fr:first-child:not(.on){opacity:0}
+.c9 .seq .fr:first-child,.c2 .seq .fr:first-child{opacity:1}
+.c9 .seq.run .fr:first-child:not(.on),.c2 .seq.run .fr:first-child:not(.on){opacity:0}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;height:min(78vh,720px);scrollbar-width:thin}
 .gal[hidden]{display:none}
-.gal img{height:100%;width:auto;flex:none;scroll-snap-align:center;display:block;background:#111}
+.gal img,.gal video{height:100%;width:auto;max-width:100%;flex:none;scroll-snap-align:center;display:block;background:#111}
+.gal video{aspect-ratio:16/9;background:#000}
 .gal-nav{display:flex;justify-content:space-between;font-style:italic;font-size:16px}
 .gal-nav[hidden]{display:none}
 .gal-nav button{all:unset;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
@@ -172,7 +174,8 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 
 <main>
 <div class="pad state">
-<h1 class="caps">Santa is the creative label of Eva Santos. We build brands, develop ideas and bring projects to life. From early-stage ventures to established companies.</h1>
+<h1 class="caps">Santa is the creative label of Eva Santos.</h1>
+<p class="lede">We build brands, develop ideas and bring projects to life, from early-stage ventures to established companies.</p>
 <div class="photo hero"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
 <ul class="fields">
 <li><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span></li>
@@ -187,8 +190,8 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <ul class="cases"><li class="wide"><a class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com ↗">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/uptak.jpg"><source src="clips/uptak.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>UPTAK</em><strong>Creative direction</strong></span>
-</a></li><li><a class="case c2" href="full/pikolin.mp4" data-full="full/pikolin.mp4" data-title="Pikolin — Unnoticed Intimacies">
-<span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/pikolin.jpg"><source src="clips/pikolin.mp4" type="video/mp4"></video></span>
+</a></li><li><a class="case c2" href="#" data-gal="pikolin" data-title="Pikolin — Unnoticed Intimacies · Photography: Eugenio Recuenco">
+<span class="case-img" aria-hidden="true"><span class="seq" data-step="1500"><img class="fr on" src="img/pikolin/s1.jpg" alt=""><img class="fr" src="img/pikolin/s2.jpg" alt="" loading="lazy"><img class="fr" src="img/pikolin/s3.jpg" alt="" loading="lazy"><img class="fr" src="img/pikolin/s4.jpg" alt="" loading="lazy"><img class="fr" src="img/pikolin/s5.jpg" alt="" loading="lazy"><img class="fr" src="img/pikolin/s6.jpg" alt="" loading="lazy"><img class="fr" src="img/pikolin/s7.jpg" alt="" loading="lazy"></span></span>
 <span class="case-txt"><em>Pikolin</em><strong>Unnoticed Intimacies</strong></span>
 </a></li><li><a class="case c3" href="full/audi.mp4" data-full="full/audi.mp4" data-title="Audi — The Doll that Chose to Drive" data-ext="https://www.youtube.com/watch?v=Tstc6NmNAus" data-extlabel="Watch film ↗">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/audi.jpg"><source src="clips/audi.mp4" type="video/mp4"></video></span>
@@ -273,10 +276,10 @@ document.querySelectorAll('[data-full]').forEach(a=>a.addEventListener('click',e
 document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;
   plv.hidden=true;plf.hidden=false;plf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&modestbranding=1" title="'+a.dataset.title+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';pl.showModal();}));
 const plg=document.getElementById('pl-gal'),pln=document.getElementById('pl-galnav');
-const GAL={'25n':Array.from({length:14},(_,i)=>'img/25n/g'+String(i+1).padStart(2,'0')+'.jpg')};
+const GAL={'25n':Array.from({length:14},(_,i)=>'img/25n/g'+String(i+1).padStart(2,'0')+'.jpg'),'pikolin':[...Array.from({length:10},(_,i)=>'img/pikolin/g'+String(i+1).padStart(2,'0')+'.jpg'),'full/pikolin.mp4']};
 document.querySelectorAll('[data-gal]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;plv.hidden=true;
-  plg.innerHTML=GAL[a.dataset.gal].map(src=>'<img src="'+src+'" alt="" loading="lazy">').join('');plg.hidden=false;pln.hidden=false;pl.showModal();plg.scrollLeft=0;}));
-function galStep(d){const w=plg.querySelector('img');if(!w)return;const imgs=[...plg.querySelectorAll('img')];const x=plg.scrollLeft+plg.clientWidth/2;let k=imgs.findIndex(im=>im.offsetLeft+im.offsetWidth>x);k=Math.max(0,Math.min(imgs.length-1,k+d));plg.scrollTo({left:imgs[k].offsetLeft-(plg.clientWidth-imgs[k].offsetWidth)/2,behavior:'smooth'});}
+  plg.innerHTML=GAL[a.dataset.gal].map(src=>src.endsWith('.mp4')?'<video src="'+src+'" poster="img/pikolin.jpg" controls playsinline preload="metadata"></video>':'<img src="'+src+'" alt="" loading="lazy">').join('');plg.hidden=false;pln.hidden=false;pl.showModal();plg.scrollLeft=0;}));
+function galStep(d){const imgs=[...plg.children];if(!imgs.length)return;const x=plg.scrollLeft+plg.clientWidth/2;let k=imgs.findIndex(im=>im.offsetLeft+im.offsetWidth>x);k=Math.max(0,Math.min(imgs.length-1,k+d));plg.scrollTo({left:imgs[k].offsetLeft-(plg.clientWidth-imgs[k].offsetWidth)/2,behavior:'smooth'});}
 document.getElementById('gal-prev').addEventListener('click',()=>galStep(-1));document.getElementById('gal-next').addEventListener('click',()=>galStep(1));
 pl.addEventListener('keydown',e=>{if(plg.hidden)return;if(e.key==='ArrowRight'){e.preventDefault();galStep(1);}if(e.key==='ArrowLeft'){e.preventDefault();galStep(-1);}});
 function plClose(){plv.pause();plv.removeAttribute('src');plv.load();plf.innerHTML='';plf.hidden=true;plg.innerHTML='';plg.hidden=true;pln.hidden=true;plv.hidden=false;pl.close();}
