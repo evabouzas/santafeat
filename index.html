@@ -54,8 +54,24 @@ h1,h2{font-weight:400;margin:0}
 /* fields */
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:0;padding:44px 0 8px}
 @media (max-width:720px){.fields{grid-template-columns:1fr;gap:22px;padding:32px 0 0}}
-.fields li{border-top:1px solid var(--line);padding-top:14px}
-.fields strong{display:block;font-weight:400;text-transform:uppercase;font-size:17px;letter-spacing:.02em;margin-bottom:6px}
+.fields li a{display:block;text-decoration:none;padding:4px 0}
+.fields li a span{display:block}
+.fields em{display:inline-block;margin-top:10px;font-size:15px;color:var(--ink);border-bottom:1px solid transparent;transition:border-color .25s}
+.fields li a:hover em,.fields li a:focus-visible em{border-bottom-color:var(--ink)}
+.fields li a:hover strong{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+html{scroll-behavior:smooth}
+.case.flash{outline:2px solid var(--ink);outline-offset:6px;transition:outline-color 1.2s}
+.hero .bg{transition:filter .6s ease,transform 1.2s ease}
+.hero .mark{transition:opacity .45s ease}
+.say{position:absolute;inset:0;margin:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:.08em .32em;padding:0 12%;text-align:center;color:var(--white);text-transform:uppercase;font-size:clamp(20px,2.7vw,40px);line-height:1.15;letter-spacing:.01em;pointer-events:none}
+.say span{opacity:0;transform:translateY(.35em);transition:opacity .4s ease,transform .4s ease;transition-delay:calc(var(--i)*55ms)}
+.hero.show .bg{filter:brightness(.42) saturate(.8);transform:scale(1.02)}
+.hero.show .mark{opacity:0}
+.hero.show .say span{opacity:1;transform:none}
+.hero:not(.show) .say span{transition-delay:0s}
+@media (max-width:720px){.say{padding:0 8%;font-size:clamp(18px,5.4vw,26px)}}
+@media (prefers-reduced-motion:reduce){.say span,.hero .bg{transition:none}}
+.fields strong{display:block;text-decoration-color:var(--ink);font-weight:400;text-transform:uppercase;font-size:17px;letter-spacing:.02em;margin-bottom:6px}
 .fields span{font-style:italic;color:var(--ink-2);font-size:17px}
 
 /* work */
@@ -178,24 +194,24 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <main>
 <div class="pad state">
 <h1 class="vh">Santa — brands, ideas and projects, from early-stage ventures to established companies</h1>
-<div class="photo hero"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
+<div class="photo hero" tabindex="0"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><p class="say" aria-hidden="true"><span style="--i:0">We</span> <span style="--i:1">build</span> <span style="--i:2">brands,</span> <span style="--i:3">develop</span> <span style="--i:4">ideas</span> <span style="--i:5">and</span> <span style="--i:6">bring</span> <span style="--i:7">projects</span> <span style="--i:8">to</span> <span style="--i:9">life.</span> <span style="--i:10">From</span> <span style="--i:11">early-stage</span> <span style="--i:12">ventures</span> <span style="--i:13">to</span> <span style="--i:14">established</span> <span style="--i:15">companies.</span></p><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
 <ul class="fields">
-<li><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span></li>
-<li><strong>From companies to brands</strong><span>Building and transforming brands through strategy, creativity and execution.</span></li>
-<li><strong>From brands to relevance</strong><span>Creating ideas, experiences and cultural connections for brands, artists and public figures.</span></li>
+<li><a href="#p-uptak"><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span><em>UPTAK ↓</em></a></li>
+<li><a href="#p-bijoux"><strong>From companies to brands</strong><span>Building and transforming brands through strategy, creativity and execution.</span><em>Bijoux Indiscrets ↓</em></a></li>
+<li><a href="#p-audi"><strong>From brands to relevance</strong><span>Creating ideas, experiences and cultural connections for brands, artists and public figures.</span><em>Audi ↓</em></a></li>
 </ul>
 
 </div>
 
 <section class="pad" id="work">
 <div class="work-head"><h2 class="caps">Work</h2></div>
-<ul class="cases"><li class="wide"><a class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com ↗">
+<ul class="cases"><li class="wide"><a id="p-uptak" class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com ↗">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/uptak.jpg"><source src="clips/uptak.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>UPTAK</em><strong>Creative direction</strong></span>
 </a></li><li><a class="case c2" href="#" data-gal="pikolin" data-title="Pikolin — Unnoticed Intimacies · Photography: Eugenio Recuenco">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/pikolin.jpg"><source src="clips/pikolin.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Pikolin</em><strong>Unnoticed Intimacies</strong></span>
-</a></li><li><a class="case c3" href="full/audi.mp4" data-full="full/audi.mp4" data-title="Audi — The Doll that Chose to Drive" data-ext="https://www.youtube.com/watch?v=Tstc6NmNAus" data-extlabel="Watch film ↗">
+</a></li><li><a id="p-audi" class="case c3" href="full/audi.mp4" data-full="full/audi.mp4" data-title="Audi — The Doll that Chose to Drive" data-ext="https://www.youtube.com/watch?v=Tstc6NmNAus" data-extlabel="Watch film ↗">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/audi.jpg"><source src="clips/audi.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Audi</em><strong>The Doll that Chose to Drive</strong></span>
 </a></li><li><a class="case c8" href="https://youtu.be/LLPRJ1eNOVA" data-yt="LLPRJ1eNOVA" data-title="FC Barcelona — The Field Symbol">
@@ -210,7 +226,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </a></li><li><a class="case c5" href="full/gillette.mp4" data-full="full/gillette.mp4" data-title="Gillette — My Moustache">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/gillette2.jpg"><source src="clips/gillette.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Gillette</em><strong>My Moustache</strong></span>
-</a></li><li><a class="case c4" href="full/bijoux.mp4" data-full="full/bijoux.mp4" data-title="Bijoux Indiscrets — The Orgasm Sound Library">
+</a></li><li><a id="p-bijoux" class="case c4" href="full/bijoux.mp4" data-full="full/bijoux.mp4" data-title="Bijoux Indiscrets — The Orgasm Sound Library">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/bijoux2.jpg"><source src="clips/bijoux.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Bijoux Indiscrets</em><strong>The Orgasm Sound Library</strong></span>
 </a></li><li><a class="case c6" href="full/jager.mp4" data-full="full/jager.mp4" data-title="Jägermeister — Be the Meister">
@@ -304,6 +320,11 @@ function run(){show(i);i++;if(i<fr.length){tm=setTimeout(run,step);}else if(spli
 function start(){clearTimeout(tm);i=0;sq.classList.add('run');run();} function stop(){clearTimeout(tm);sq.classList.remove('run');fr.forEach(f=>f.classList.remove('on'));a.classList.remove('go');}
 a.addEventListener('mouseenter',start);a.addEventListener('mouseleave',stop);a.addEventListener('focus',start);a.addEventListener('blur',stop);
 if(matchMedia('(hover: none)').matches){new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.6}).observe(a);}});
+const hero=document.querySelector('.hero');
+if(matchMedia('(hover: hover)').matches){hero.addEventListener('mouseenter',()=>hero.classList.add('show'));hero.addEventListener('mouseleave',()=>hero.classList.remove('show'));}
+else{let ht=null;const cyc=()=>{hero.classList.toggle('show');ht=setTimeout(cyc,hero.classList.contains('show')?4200:2600);};new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(ht);if(e.isIntersecting){ht=setTimeout(cyc,1600);}else{hero.classList.remove('show');}}),{threshold:.6}).observe(hero);hero.addEventListener('click',()=>{clearTimeout(ht);hero.classList.toggle('show');});}
+hero.addEventListener('focus',()=>hero.classList.add('show'));hero.addEventListener('blur',()=>hero.classList.remove('show'));
+document.querySelectorAll('.fields a').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));if(t){setTimeout(()=>{t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1400);},650);}}));
 const cb=document.getElementById('copy-mail'),el=document.getElementById('mail');
 cb.addEventListener('click',()=>{const done=()=>{cb.textContent='copied';setTimeout(()=>cb.textContent='copy',1500);};
 try{navigator.clipboard.writeText(el.textContent).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(e){}});
