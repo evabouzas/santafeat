@@ -27,12 +27,36 @@ h1,h2{font-weight:400;margin:0}
 .it{font-style:italic}
 .small{font-size:16px;line-height:1.35}
 
+
+/* views */
+.view[hidden]{display:none!important}
+.page-title{font-size:clamp(40px,6vw,88px);margin:0}
+.studio{padding-block:64px 8px}
+.lede-s{font-style:italic;font-size:clamp(20px,1.9vw,28px);line-height:1.35;color:var(--ink-2);max-width:30em;margin:18px 0 0}
+.studio .fields{padding:56px 0 24px}
+.how{display:grid;grid-template-columns:1fr 2fr;gap:28px;padding:48px 0 0;align-items:start}
+.how h2{font-size:clamp(22px,2.4vw,34px)}
+.how p{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.45;max-width:38em}
+@media (max-width:720px){.how{grid-template-columns:1fr;gap:14px}}
+.figs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.figs b{display:block;font-weight:400;font-size:clamp(34px,3.6vw,54px);line-height:1}
+.figs span{display:block;font-style:italic;color:var(--ink-2);font-size:15px;margin-top:6px}
+@media (max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.allwork{padding:88px 0 8px}
+.allwork h2{font-size:clamp(28px,4vw,60px);margin-bottom:22px}
+.index{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.index li{break-inside:avoid}
+.index a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:9px 0;text-decoration:none;font-size:18px;transition:opacity .2s}
+.index a span:first-child{font-style:italic;color:var(--ink-2)}
+.index:hover a{opacity:.45} .index a:hover{opacity:1}
+.index a:hover span:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:720px){.index{columns:1}.index a{font-size:17px}}
 /* header band */
-.band{background:var(--band);display:flex;justify-content:space-between;align-items:center;padding:16px var(--side)}
+.band{background:var(--band);display:flex;justify-content:space-between;align-items:center;padding:14px var(--side);position:sticky;top:0;z-index:20}
 .band .site{font-style:italic;font-size:21px;color:var(--white)}
 .band img{width:50px;display:block}
 .band ul{list-style:none;margin:0;padding:0;display:flex;gap:30px;justify-content:end;font-style:italic;font-size:21px}
-.band a{text-decoration:none} .band a:hover{text-decoration:underline;text-underline-offset:4px}
+.band a{text-decoration:none;text-underline-offset:6px;text-decoration-thickness:1px} .band a:hover,.band a[aria-current="page"]{text-decoration-line:underline}
 @media (max-width:720px){.band{padding:12px var(--side)} .band img{width:40px} .band ul{gap:20px;font-size:18px}}
 
 .pad{padding:0 var(--side)}
@@ -117,25 +141,30 @@ html{scroll-behavior:smooth}
 @media (min-width:721px){.cta{justify-self:end}}
 
 /* eva */
-.eva{display:grid;grid-template-columns:1fr;gap:0;padding-block:72px 0}
-.eva .pic .case-img{aspect-ratio:3/2}
+.eva{display:grid;grid-template-columns:5fr 7fr;gap:0;padding-block:72px 0;align-items:stretch}
+@media (max-width:900px){.eva{grid-template-columns:1fr}}
+.eva .pic .case-img{aspect-ratio:auto;height:100%;min-height:420px}
+@media (max-width:900px){.eva .pic .case-img{aspect-ratio:3/2;min-height:0}}
 .eva .pic .case-img video{object-fit:cover}
 .eva .pic .case-txt em{font-size:15px}
-.eva-txt{background:var(--band);padding:36px 32px;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;align-items:start}
-@media (max-width:820px){.eva-txt{grid-template-columns:1fr}}
+.eva-txt{background:var(--band);padding:40px 40px;display:grid;grid-template-columns:1fr;gap:30px;align-content:start}
+@media (max-width:720px){.eva-txt{padding:30px 22px}}
 .eva-txt h2{font-size:clamp(22px,2.6vw,38px)}
 .eva-txt p{margin:0;font-style:italic;color:var(--ink-2);font-size:17px;line-height:1.5}
 .eva-txt .bio p{font-style:normal;color:var(--ink);font-size:17px;line-height:1.5;max-width:52ch;margin:0 0 12px}
-.eva-txt .bio .links{font-style:italic;color:var(--ink-2);margin-top:18px}
-.eva-txt .bio a{text-decoration:none;border-bottom:1px solid var(--line)}
+.eva-txt .bio .links{display:flex;gap:24px;margin-top:18px}
+.eva-txt .bio a{text-decoration:none;border-bottom:1px solid var(--line)} .eva-txt .bio a:hover{border-bottom-color:var(--ink)}
 
 /* contact */
-.contact{padding-block:72px 40px;display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:end;border-top:1px solid var(--line);margin-top:72px}
+.contact{padding-block:72px 96px;display:grid;grid-template-columns:3fr 2fr;gap:28px;align-items:end;min-height:62vh}
 @media (max-width:720px){.contact{grid-template-columns:1fr}}
-.contact h2{font-size:clamp(28px,4vw,60px)}
+.contact .page-title{font-size:clamp(44px,7vw,110px)}
+.contact dd{font-size:clamp(20px,1.8vw,26px)}
+.contact dd a{text-decoration:none;border-bottom:1px solid var(--line)}
 .contact dl{margin:0;display:grid;gap:14px;font-size:19px}
 .contact dt{font-style:italic;color:var(--ink-2);font-size:16px} .contact dd{margin:2px 0 0}
-.copy{all:unset;cursor:pointer;font-style:italic;font-size:15px;margin-left:10px;border-bottom:1px solid var(--line)}
+.copy{all:unset;cursor:pointer;font-size:14px;margin-left:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;vertical-align:middle}
+.copy:hover{border-color:var(--ink)}
 .copy:focus-visible,.case:focus-visible,.cta:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px var(--side) 18px;border-top:1px solid var(--line)}
 footer .wm{width:130px;color:var(--ink)} footer .wm svg{width:100%;height:auto;display:block}
@@ -187,31 +216,27 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <body>
 <div class="frame">
 <header class="band" id="top">
-<a href="#top" aria-label="Santa"><img src="img/stamp.png" alt="Santa"></a>
-<nav aria-label="Main"><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<a href="#work" data-go="work" aria-label="Santa, home"><img src="img/stamp.png" alt="Santa"></a>
+<nav aria-label="Main"><ul><li><a href="#work" data-go="work">Work</a></li><li><a href="#studio" data-go="studio">Studio</a></li><li><a href="#contact" data-go="contact">Contact</a></li></ul></nav>
 </header>
 
 <main>
+<div class="view" data-view="work">
 <div class="pad state">
 <h1 class="vh">Santa — brands, ideas and projects, from early-stage ventures to established companies</h1>
 <div class="photo hero" tabindex="0"><img class="bg" src="img/hero.jpg" alt="Pikolin, Unnoticed Intimacies. Photograph by Eugenio Recuenco"><img class="mark" src="img/stamp_w.png" alt=""><p class="say" aria-hidden="true"><span style="--i:0">We</span> <span style="--i:1">build</span> <span style="--i:2">brands,</span> <span style="--i:3">develop</span> <span style="--i:4">ideas</span> <span style="--i:5">and</span> <span style="--i:6">bring</span> <span style="--i:7">projects</span> <span style="--i:8">to</span> <span style="--i:9">life.</span> <span style="--i:10">From</span> <span style="--i:11">early-stage</span> <span style="--i:12">ventures</span> <span style="--i:13">to</span> <span style="--i:14">established</span> <span style="--i:15">companies.</span></p><span class="credit">Pikolin, Unnoticed Intimacies · Photo: Eugenio Recuenco</span></div>
-<ul class="fields">
-<li><a href="#p-uptak"><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span><em>UPTAK ↓</em></a></li>
-<li><a href="#p-bijoux"><strong>From companies to brands</strong><span>Building and transforming brands through strategy, creativity and execution.</span><em>Bijoux Indiscrets ↓</em></a></li>
-<li><a href="#p-audi"><strong>From brands to relevance</strong><span>Creating ideas, experiences and cultural connections for brands, artists and public figures.</span><em>Audi ↓</em></a></li>
-</ul>
 
 </div>
 
 <section class="pad" id="work">
 <div class="work-head"><h2 class="caps">Work</h2></div>
-<ul class="cases"><li class="wide"><a id="p-uptak" class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com ↗">
+<ul class="cases"><li class="wide"><a id="p-uptak" class="case c1" href="full/uptak.mp4" data-full="full/uptak.mp4" data-title="UPTAK — brand film" data-ext="https://uptak.com" data-extlabel="Visit uptak.com">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/uptak.jpg"><source src="clips/uptak.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>UPTAK</em><strong>Creative direction</strong></span>
 </a></li><li><a class="case c2" href="#" data-gal="pikolin" data-title="Pikolin — Unnoticed Intimacies · Photography: Eugenio Recuenco">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/pikolin.jpg"><source src="clips/pikolin.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Pikolin</em><strong>Unnoticed Intimacies</strong></span>
-</a></li><li><a id="p-audi" class="case c3" href="full/audi.mp4" data-full="full/audi.mp4" data-title="Audi — The Doll that Chose to Drive" data-ext="https://www.youtube.com/watch?v=Tstc6NmNAus" data-extlabel="Watch film ↗">
+</a></li><li><a id="p-audi" class="case c3" href="full/audi.mp4" data-full="full/audi.mp4" data-title="Audi — The Doll that Chose to Drive" data-ext="https://www.youtube.com/watch?v=Tstc6NmNAus" data-extlabel="Watch film">
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/audi.jpg"><source src="clips/audi.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Audi</em><strong>The Doll that Chose to Drive</strong></span>
 </a></li><li><a class="case c8" href="https://youtu.be/LLPRJ1eNOVA" data-yt="LLPRJ1eNOVA" data-title="FC Barcelona — The Field Symbol">
@@ -236,39 +261,55 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <span class="case-img" aria-hidden="true"><video muted loop playsinline preload="none" poster="img/beso2.jpg"><source src="clips/beso.mp4" type="video/mp4"></video></span>
 <span class="case-txt"><em>Pikolin</em><strong>El beso de buenas noches</strong></span>
 </a></li></ul>
-<p class="more"><a class="cta" href="https://evasantos.myportfolio.com">See more work</a></p>
+<div class="allwork"><h2 class="caps">All work</h2><ul class="index"><li><a href="https://evasantos.myportfolio.com/intimidades-desapercibidas" target="_blank" rel="noopener"><span>Pikolin</span><span>Unnoticed Intimacies</span></a></li><li><a href="https://evasantos.myportfolio.com/the-doll-that-chose-to-drive-1" target="_blank" rel="noopener"><span>Audi</span><span>The Doll that Chose to Drive</span></a></li><li><a href="https://evasantos.myportfolio.com/the-field-symbol" target="_blank" rel="noopener"><span>FC Barcelona</span><span>The Field Symbol</span></a></li><li><a href="https://evasantos.myportfolio.com/my-moustache" target="_blank" rel="noopener"><span>Gillette</span><span>My Moustache</span></a></li><li><a href="https://evasantos.myportfolio.com/your-beauty-your-choice" target="_blank" rel="noopener"><span>Watson China</span><span>Rule your own beauty</span></a></li><li><a href="https://evasantos.myportfolio.com/the-work-the-real-orgasm-library" target="_blank" rel="noopener"><span>Bijoux Indiscrets</span><span>The Orgasm Sound Library</span></a></li><li><a href="https://evasantos.myportfolio.com/barca" target="_blank" rel="noopener"><span>FC Barcelona</span><span>+BARÇA</span></a></li><li><a href="https://evasantos.myportfolio.com/tableware-project" target="_blank" rel="noopener"><span>Acción contra el Hambre</span><span>Tableware Project</span></a></li><li><a href="https://evasantos.myportfolio.com/ever-after" target="_blank" rel="noopener"><span>Audi</span><span>Ever After</span></a></li><li><a href="https://evasantos.myportfolio.com/gillette" target="_blank" rel="noopener"><span>Gillette</span><span>It Takes a Real Man</span></a></li><li><a href="https://evasantos.myportfolio.com/the-color-of-self-love" target="_blank" rel="noopener"><span>Masglo</span><span>The Color of Self-Love</span></a></li><li><a href="https://evasantos.myportfolio.com/be-the-meister" target="_blank" rel="noopener"><span>Jägermeister</span><span>Be the Meister</span></a></li><li><a href="https://evasantos.myportfolio.com/the-dream-bus" target="_blank" rel="noopener"><span>FC Barcelona</span><span>The Dream Bus</span></a></li><li><a href="https://evasantos.myportfolio.com/spots" target="_blank" rel="noopener"><span>Škoda</span><span>Keep Moving</span></a></li><li><a href="https://evasantos.myportfolio.com/more-than-barca" target="_blank" rel="noopener"><span>FC Barcelona</span><span>More Than Gender</span></a></li><li><a href="https://evasantos.myportfolio.com/the-work-skoda-spots" target="_blank" rel="noopener"><span>Škoda</span><span>Škoda Spots</span></a></li><li><a href="https://evasantos.myportfolio.com/more-than-fc-barcelona" target="_blank" rel="noopener"><span>FC Barcelona</span><span>More Than</span></a></li><li><a href="https://evasantos.myportfolio.com/social-initiatives" target="_blank" rel="noopener"><span>Personal project</span><span>Survivors19</span></a></li><li><a href="https://evasantos.myportfolio.com/70-guardians-of-winter" target="_blank" rel="noopener"><span>Škoda</span><span>70 Guardians of Winter</span></a></li><li><a href="https://evasantos.myportfolio.com/hermann" target="_blank" rel="noopener"><span>Personal project</span><span>Hermann</span></a></li><li><a href="https://evasantos.myportfolio.com/the-work-no-more-evictions" target="_blank" rel="noopener"><span></span><span>No More Evictions</span></a></li><li><a href="https://evasantos.myportfolio.com/desert-cowboys-1" target="_blank" rel="noopener"><span>Škoda</span><span>Desert Cowboys</span></a></li><li><a href="https://evasantos.myportfolio.com/the-work-levis-247" target="_blank" rel="noopener"><span>Levi&#x27;s</span><span>Levi&#x27;s 247</span></a></li><li><a href="https://evasantos.myportfolio.com/mental-load" target="_blank" rel="noopener"><span>Procter &amp; Gamble</span><span>Mental Load</span></a></li><li><a href="https://evasantos.myportfolio.com/my-work-the-shop-of-forgotten-words" target="_blank" rel="noopener"><span></span><span>The Shop of Forgotten Words</span></a></li><li><a href="https://evasantos.myportfolio.com/the-work-audi-toy-service-2" target="_blank" rel="noopener"><span>Audi</span><span>Audi Toy Service</span></a></li><li><a href="https://evasantos.myportfolio.com/the-work-skoda-change-my-car" target="_blank" rel="noopener"><span>Škoda</span><span>Change My Car</span></a></li></ul></div>
 </section>
+</div>
 
 
+
+
+
+
+
+<div class="view" data-view="studio" hidden>
+<section class="pad studio" id="studio">
+<h1 class="caps page-title">Studio</h1>
+<p class="lede-s">We build brands, develop ideas and bring projects to life, from early-stage ventures to established companies.</p>
+<ul class="fields">
+<li><a href="#p-uptak" data-go="work" data-to="p-uptak"><strong>From ideas to projects</strong><span>Turning early-stage ideas into brands and projects ready to launch.</span><em>See UPTAK</em></a></li>
+<li><a href="#p-bijoux" data-go="work" data-to="p-bijoux"><strong>From companies to brands</strong><span>Building and transforming brands through strategy, creativity and execution.</span><em>See Bijoux Indiscrets</em></a></li>
+<li><a href="#p-audi" data-go="work" data-to="p-audi"><strong>From brands to relevance</strong><span>Creating ideas, experiences and cultural connections for brands, artists and public figures.</span><em>See Audi</em></a></li>
+</ul>
+<div class="how">
+<h2 class="caps">How Santa works</h2>
+<p>Eva Santos leads the creative and strategic direction of every project. Around her, Santa brings together a network of creative talent, connecting brands, artists and culture to develop and bring ideas to life.</p>
+</div>
+</section>
 <section class="pad eva" id="about">
 <a class="pic case" href="full/eva.mp4" data-full="full/eva.mp4" data-title="Eva Santos — Trailer"><span class="case-img" aria-hidden="true"><video muted playsinline preload="none" poster="img/eva2.jpg" data-once="1"><source src="clips/eva.mp4" type="video/mp4"></video></span><span class="case-txt"><em>Watch with sound</em></span></a>
 <div class="eva-txt">
 <h2 class="caps">Eva Santos. Founder and creative director</h2>
-<div class="bio"><p>Over twenty-five years leading creative work for brands such as Audi, FC Barcelona, Gillette, Procter &amp; Gamble, Jägermeister and Mercedes-Benz, overseeing work in more than 22 markets. Former Global Chief Creative Officer of Proximity Worldwide, named Advertising Professional of the Year by Spain's Real Academia de la Publicidad, three times among Forbes' 100 most creative people in business, and winner of more than 250 international awards. She has given more than 100 talks on international stages, from Cannes Lions to Asia and Latin America, most recently at Forbes House.</p>
-<p>Co-founder of several companies, she knows from the inside what an emerging brand faces. Santa is her creative label, from which she works with ideas, companies and brands at any stage. She also leads the creative direction of UPTAK.</p>
-<p class="links"><a href="https://www.linkedin.com/in/eva-santos-bouzas/">LinkedIn ↗</a> &nbsp; <a href="https://evasantos.myportfolio.com/talks-1">Talks ↗</a></p></div>
+<ul class="figs"><li><b>25+</b><span>years leading creative work</span></li><li><b>250+</b><span>international awards</span></li><li><b>22</b><span>markets</span></li><li><b>100+</b><span>talks on international stages</span></li></ul>
+<div class="bio"><p>Former Global Chief Creative Officer of Proximity Worldwide, named Advertising Professional of the Year by Spain's Real Academia de la Publicidad and three times among Forbes' 100 most creative people in business. She has led work for Audi, FC Barcelona, Gillette, Procter &amp; Gamble, Jägermeister and Mercedes-Benz, and has spoken from Cannes Lions to Asia and Latin America, most recently at Forbes House.</p>
+<p>Co-founder of several companies, she knows from the inside what an emerging brand faces. Through Santa she works with ideas, companies and brands at any stage. She also leads the creative direction of UPTAK.</p>
+<p class="links"><a href="https://www.linkedin.com/in/eva-santos-bouzas/" target="_blank" rel="noopener">LinkedIn</a><a href="https://evasantos.myportfolio.com/talks-1" target="_blank" rel="noopener">Talks and keynotes</a></p></div>
 </div>
 </section>
-
-<div class="pad collab">
-<div class="photo"><img class="bg" src="img/clouds.jpg" alt=""><img class="mark" src="img/stamp_w.png" alt=""></div>
-<div class="collab-txt">
-<h2 class="caps">Santa brings together a network of creative talent, connecting brands, artists and culture to develop and bring ideas to life.</h2>
-<a class="cta" href="#contact">Collaborate with Santa</a>
 </div>
-</div>
-
-
+<div class="view" data-view="contact" hidden>
 <section class="pad contact" id="contact">
-<h2 class="caps">Let's talk.</h2>
+<h1 class="caps page-title">Let's talk.</h1>
 <dl>
-<div><dt>Email</dt><dd><span id="mail">eva@santafeat.com</span><button class="copy" id="copy-mail">copy</button></dd></div>
+<div><dt>Email</dt><dd><span id="mail">eva@santafeat.com</span><button class="copy" id="copy-mail">Copy</button></dd></div>
+<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eva-santos-bouzas/" target="_blank" rel="noopener">Eva Santos Bouzas</a></dd></div>
+<div><dt>Studio</dt><dd>Barcelona</dd></div>
 </dl>
 </section>
+</div>
 </main>
 
 <dialog class="player" id="player"><div class="player-in">
-<div class="player-bar"><span id="pl-title"></span><span><a id="pl-ext" href="#" hidden>Visit site ↗</a> &nbsp; <button class="close" id="pl-close">Close</button></span></div>
+<div class="player-bar"><span id="pl-title"></span><span><a id="pl-ext" href="#" hidden>Visit site</a> &nbsp; <button class="close" id="pl-close">Close</button></span></div>
 <video id="pl-video" controls playsinline preload="metadata"></video>
 <div class="pl-frame" id="pl-frame" hidden></div>
 <div class="gal" id="pl-gal" hidden></div>
@@ -289,7 +330,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 
 <script>
 const pl=document.getElementById('player'),plv=document.getElementById('pl-video'),plf=document.getElementById('pl-frame'),plt=document.getElementById('pl-title'),ple=document.getElementById('pl-ext');
-document.querySelectorAll('[data-full]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();plt.textContent=a.dataset.title;if(a.dataset.ext){ple.href=a.dataset.ext;ple.textContent=a.dataset.extlabel||'Visit site ↗';ple.hidden=false;}else{ple.hidden=true;}
+document.querySelectorAll('[data-full]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();plt.textContent=a.dataset.title;if(a.dataset.ext){ple.href=a.dataset.ext;ple.textContent=a.dataset.extlabel||'Visit site';ple.hidden=false;}else{ple.hidden=true;}
   plv.src=a.dataset.full;pl.showModal();plv.play().catch(()=>{});}));
 document.querySelectorAll('[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();plt.textContent=a.dataset.title;ple.hidden=true;
   plv.hidden=true;plf.hidden=false;plf.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&modestbranding=1" title="'+a.dataset.title+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';pl.showModal();}));
@@ -324,7 +365,15 @@ const hero=document.querySelector('.hero');
 if(matchMedia('(hover: hover)').matches){hero.addEventListener('mouseenter',()=>hero.classList.add('show'));hero.addEventListener('mouseleave',()=>hero.classList.remove('show'));}
 else{let ht=null;const cyc=()=>{hero.classList.toggle('show');ht=setTimeout(cyc,hero.classList.contains('show')?4200:2600);};new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(ht);if(e.isIntersecting){ht=setTimeout(cyc,1600);}else{hero.classList.remove('show');}}),{threshold:.6}).observe(hero);hero.addEventListener('click',()=>{clearTimeout(ht);hero.classList.toggle('show');});}
 hero.addEventListener('focus',()=>hero.classList.add('show'));hero.addEventListener('blur',()=>hero.classList.remove('show'));
-document.querySelectorAll('.fields a').forEach(a=>a.addEventListener('click',()=>{const t=document.querySelector(a.getAttribute('href'));if(t){setTimeout(()=>{t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1400);},650);}}));
+const views=[...document.querySelectorAll('.view')],navs=[...document.querySelectorAll('.band nav a')];
+function go(v,to,push){views.forEach(x=>x.hidden=x.dataset.view!==v);navs.forEach(a=>a.dataset.go===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(push){try{history.pushState({v,to},'','#'+(to||v));}catch(e){}}
+  const t=to&&document.getElementById(to);
+  if(t){requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-document.querySelector('.band').offsetHeight-16;scrollTo({top:y,behavior:'smooth'});setTimeout(()=>{t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1400);},700);});}
+  else{scrollTo({top:0,behavior:'instant'});}}
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go,a.dataset.to,true);}));
+function fromHash(){const h=(location.hash||'').slice(1);if(h==='studio'||h==='about'||h==='contact'){go(h==='about'?'studio':h);}else if(h.startsWith('p-')){go('work',h);}else{go('work');}}
+addEventListener('popstate',fromHash);fromHash();
 const cb=document.getElementById('copy-mail'),el=document.getElementById('mail');
 cb.addEventListener('click',()=>{const done=()=>{cb.textContent='copied';setTimeout(()=>cb.textContent='copy',1500);};
 try{navigator.clipboard.writeText(el.textContent).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(e){}});
