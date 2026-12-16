@@ -226,12 +226,13 @@ footer span{font-style:italic;color:var(--ink-2);font-size:15px}
 .seq.run .fr:first-child:not(.on){opacity:0}
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;height:min(78vh,720px);scrollbar-width:thin}
 .gal[hidden]{display:none}
-.gal img,.gal video{height:100%;width:auto;max-width:100%;flex:none;scroll-snap-align:center;display:block;background:#111}
+.gal img,.gal video{height:100%;width:auto;max-width:100%;flex:none;scroll-snap-align:center;display:block;background:#111;object-fit:contain}
+@media (max-width:720px){.gal{height:auto;align-items:center}.gal img,.gal video{flex:0 0 100%;width:100%;max-width:none;height:auto;max-height:68vh}}
 .gal video{aspect-ratio:16/9;background:#000}
 .gal-nav{display:flex;justify-content:space-between;font-style:italic;font-size:16px}
 .gal-nav[hidden]{display:none}
 .gal-nav button{all:unset;cursor:pointer;border-bottom:1px solid currentColor;padding-bottom:2px}
-@media (max-width:720px){.gal{height:62vh}}
+
 dialog.player{border:0;padding:0;background:#0b0c0a;color:#e9ecdf;width:min(1200px,96vw);max-width:96vw;max-height:96vh;margin:auto}
 dialog.player::backdrop{background:rgba(5,6,4,.88)}
 .player-in{display:grid;gap:12px;padding:14px}
