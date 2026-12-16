@@ -65,6 +65,23 @@ h1,h2{font-weight:400;margin:0}
 .studio .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
 .eva-txt h3{font-weight:400;font-size:clamp(24px,2.4vw,34px);margin:0}
 @media (max-width:900px){.row{grid-template-columns:1fr;gap:14px;padding:28px 0}.svc{grid-template-columns:1fr}.studio .eva{grid-template-columns:1fr}}
+
+/* contact form */
+section.contact{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:40px 64px;padding-block:64px 96px}
+.c-lead{font-style:italic;color:var(--ink-2);font-size:clamp(19px,1.6vw,23px);margin:18px 0 36px}
+.contact .page-title{font-size:clamp(44px,6vw,96px)}
+.cform{display:grid;gap:18px}
+.cform label{display:grid;gap:6px;font-size:15px;color:var(--ink-2)}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0;border-radius:0;outline:none;width:100%}
+.cform textarea{resize:vertical;border:1px solid var(--line);padding:10px 12px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.hp{position:absolute;left:-9999px}
+.legal{margin:0;font-size:13px;color:var(--ink-2)}
+.send{justify-self:start;background:var(--ink);color:var(--bg);cursor:pointer;font:inherit;font-size:18px}
+.send:hover{background:transparent;color:var(--ink)}
+.fmsg{margin:0;font-style:italic}
+@media (max-width:820px){section.contact{grid-template-columns:1fr}.f2{grid-template-columns:1fr}}
 /* header band */
 .band{background:var(--band);display:flex;justify-content:space-between;align-items:center;padding:14px var(--side);position:sticky;top:0;z-index:20}
 .band .site{font-style:italic;font-size:21px;color:var(--white)}
@@ -294,8 +311,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <li><strong>Artists and public figures</strong><em>For musicians, artists and public figures whose story is part of their work.</em><p>We build their brand platform: what they stand for, the narrative and the world around their work. Then we direct how it comes to life in each project, release or era, from concept and visual identity to campaigns, with the team each one needs.</p></li>
 </ul></div>
 <div class="row"><h2 class="lbl">Approach</h2>
-<div><p class="body">Santa does not stop at the strategy. Eva Santos leads or co-leads the strategy and the creative direction and takes each project through to the finished work.</p>
-<p class="body">For each project she brings together the best team to make it happen, drawing on her network of artists and creative talent: photographers, directors, illustrators, musicians and makers chosen for that specific work.</p></div></div>
+<div><p class="body">Santa does not stop at the strategy. Eva Santos leads or co-leads the strategy and the creative direction and takes each project through to the finished work. For each project she brings together the best team to make it happen, drawing on her network of artists and creative talent: photographers, directors, illustrators, musicians and makers chosen for that specific work.</p></div></div>
 <div class="row" id="about"><h2 class="lbl">Founder</h2>
 <div class="eva">
 <a class="pic case" href="full/eva.mp4" data-full="full/eva.mp4" data-title="Eva Santos — Trailer"><span class="case-img" aria-hidden="true"><video muted playsinline preload="none" poster="img/eva2.jpg" data-once="1"><source src="clips/eva.mp4" type="video/mp4"></video></span><span class="case-txt"><em>Watch with sound</em></span></a>
@@ -312,12 +328,26 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 </div>
 <div class="view" data-view="contact" hidden>
 <section class="pad contact" id="contact">
+<div class="c-intro">
 <h1 class="caps page-title">Let's talk.</h1>
+<p class="c-lead">Tell us about your project and we will get back to you.</p>
 <dl>
-<div><dt>Email</dt><dd><span id="mail">eva@santafeat.com</span><button class="copy" id="copy-mail">Copy</button></dd></div>
+<div><dt>Email</dt><dd><span id="mail">eva@santafeat.com</span><button class="copy" id="copy-mail" type="button">Copy</button></dd></div>
 <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eva-santos-bouzas/" target="_blank" rel="noopener">Eva Santos Bouzas</a></dd></div>
 <div><dt>Studio</dt><dd>Barcelona</dd></div>
 </dl>
+</div>
+<form class="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cform">
+<input type="hidden" name="form-name" value="contact">
+<p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+<div class="f2"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label></div>
+<label>Company or project<input name="company" autocomplete="organization"></label>
+<label>What is it about?<select name="topic" required><option value="" disabled selected>Choose one</option><option>New venture</option><option>Company</option><option>Brand relevance</option><option>Artist or public figure</option><option>Other</option></select></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<p class="legal">We will only use your details to reply to you.</p>
+<button class="btn send" type="submit">Send</button>
+<p class="fmsg" id="fmsg" role="status" aria-live="polite"></p>
+</form>
 </section>
 </div>
 </main>
@@ -388,6 +418,11 @@ function go(v,to,push){views.forEach(x=>x.hidden=x.dataset.view!==v);navs.forEac
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go,a.dataset.to,true);}));
 function fromHash(){const h=(location.hash||'').slice(1);if(h==='studio'||h==='about'||h==='contact'){go(h==='about'?'studio':h);}else if(h.startsWith('p-')){go('work',h);}else{go('work');}}
 addEventListener('popstate',fromHash);fromHash();
+const cf=document.getElementById('cform'),fm=document.getElementById('fmsg');
+cf.addEventListener('submit',e=>{e.preventDefault();const b=cf.querySelector('.send');b.disabled=true;fm.textContent='Sending…';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf)).toString()})
+  .then(r=>{if(!r.ok)throw 0;cf.reset();fm.textContent='Thank you. We will be in touch soon.';})
+  .catch(()=>{fm.textContent='The message could not be sent. Please write to eva@santafeat.com.';}).finally(()=>{b.disabled=false;});});
 const cb=document.getElementById('copy-mail'),el=document.getElementById('mail');
 cb.addEventListener('click',()=>{const done=()=>{cb.textContent='copied';setTimeout(()=>cb.textContent='copy',1500);};
 try{navigator.clipboard.writeText(el.textContent).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(e){}});
