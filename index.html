@@ -77,6 +77,9 @@ section.contact{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:
 .cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--ink)}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .hp{position:absolute;left:-9999px}
+.c-direct{margin:0;font-size:clamp(18px,1.5vw,21px)}
+.c-direct a{text-decoration:none;border-bottom:1px solid var(--line)}
+.c-direct a:hover{border-bottom-color:var(--ink)}
 .legal{margin:0;font-size:13px;color:var(--ink-2)}
 .send{justify-self:start;background:var(--ink);color:var(--bg);cursor:pointer;font:inherit;font-size:18px}
 .send:hover{background:transparent;color:var(--ink)}
@@ -331,11 +334,7 @@ dialog.player::backdrop{background:rgba(5,6,4,.88)}
 <div class="c-intro">
 <h1 class="caps page-title">Let's talk.</h1>
 <p class="c-lead">Tell us about your project and we will get back to you.</p>
-<dl>
-<div><dt>Email</dt><dd><span id="mail">eva@santafeat.com</span><button class="copy" id="copy-mail" type="button">Copy</button></dd></div>
-<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/eva-santos-bouzas/" target="_blank" rel="noopener">Eva Santos Bouzas</a></dd></div>
-<div><dt>Studio</dt><dd>Barcelona</dd></div>
-</dl>
+<p class="c-direct">Or write directly to <a href="mailto:eva@santafeat.com" id="mail">eva@santafeat.com</a></p>
 </div>
 <form class="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cform">
 <input type="hidden" name="form-name" value="contact">
@@ -423,9 +422,7 @@ cf.addEventListener('submit',e=>{e.preventDefault();const b=cf.querySelector('.s
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf)).toString()})
   .then(r=>{if(!r.ok)throw 0;cf.reset();fm.textContent='Thank you. We will be in touch soon.';})
   .catch(()=>{fm.textContent='The message could not be sent. Please write to eva@santafeat.com.';}).finally(()=>{b.disabled=false;});});
-const cb=document.getElementById('copy-mail'),el=document.getElementById('mail');
-cb.addEventListener('click',()=>{const done=()=>{cb.textContent='copied';setTimeout(()=>cb.textContent='copy',1500);};
-try{navigator.clipboard.writeText(el.textContent).then(done).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);});}catch(e){}});
+
 </script>
 
 </body></html>
